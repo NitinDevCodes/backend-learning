@@ -2,7 +2,7 @@ const express = require("express");
 const { connectMongoDB } = require("./connection");
 const path = require("path");
 const cookieParser = require("cookie-parser");
-const {restrictToLoggedinUserOnly, checkAuth} = require("./middleware/auth")
+const {checkForAuthentication, restrictTo} = require("./middleware/auth")
 const URL = require("./models/url");
 
 const urlRoute = require("./routes/url");
@@ -21,10 +21,11 @@ app.set("views", path.resolve(__dirname, "views"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(checkForAuthentication);
 
-app.use("/url", restrictToLoggedinUserOnly, urlRoute);
+app.use("/url", restrictTo(["NORMAL"]), urlRoute);
 app.use("/user", userRoute);
-app.use("/",checkAuth, staticRoute);
+app.use("/", staticRoute);
 
 // URL redirection
 app.get("/url/:shortId", async (req, res) => {
