@@ -1,1 +1,1 @@
-Nothing, just github vlogging of my backend journey
+Nothing, just github vlogging of my backend journey :>
